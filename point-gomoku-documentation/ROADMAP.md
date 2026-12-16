@@ -27,13 +27,14 @@ Deploy the web/server edition for play across the internet. Design secure transp
 | --- | --- | --- |
 | Done | Java/IntelliJ environment | JDK 25 runtime and compiler recognized |
 | Done | Maven parent + core module | Parent and child POMs resolve and build |
-| Done | JUnit/Surefire and Maven Wrapper configuration | Wrapper runs, build success; real tests still to be executed |
+| Done | JUnit/Surefire and Maven Wrapper configuration | Wrapper runs; 50 JUnit test invocations passed in `clean verify` on 2026-12-16 |
 | Done | Initial Git commit | `ab705e3` on `main` |
 | Verify | Repository cleanup and conventions | `.idea` no longer tracked, `.gitattributes` added, `mvnw` executable in index, clean working tree |
 | Verify | GitHub remote / push | Remote configured and main pushed if user completed steps |
-| Next | Board and Position | Minimal UML, first JUnit tests, implementation, review and feature commit |
+| Verified locally | Board Model (`Position`, `Stone`, `Board`) | Implementation and review complete; 50 tests passed; feature commit/merge still to be confirmed |
+| Next | Close Board Model feature | Update docs, verify Git state, commit and merge after verification |
 | Pending | Classic rule verification | Source log and decisions for unresolved rules, before affected tests |
-| Pending | Position selection | Valid group checks and edge cases |
+| Next feature | Position selection | Verify applicable Classic rules; validate count, uniqueness, bounds, emptiness, alignment and consecutivity |
 | Pending | Auction system | Bids, ties and placement resolution |
 | Pending | Point management | Budget validation, spending, regeneration and rounding |
 | Pending | Win detection | Maximal runs, directions, simultaneous outcomes |

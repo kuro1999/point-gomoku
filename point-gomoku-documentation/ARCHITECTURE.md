@@ -52,15 +52,15 @@ point-gomoku/
 
 Root coordinates `io.github.kuro1999:point-gomoku:0.1.0-SNAPSHOT`, packaging `pom`; child `game-core` inherits group/version and compiler configuration, packaging `jar`. Java package base `io.github.kuro1999.pointgomoku`. Subpackage names may evolve. The root must not contain application source code. Maven `dependencyManagement` controls versions/scopes but does not add dependencies automatically; `pluginManagement` centralizes plugin configuration.
 
-## Domain design — first slice
+## Domain design — implemented first slice
 
-See [Board model](docs/uml/board-model.md). Proposed starting types:
+The board model is implemented in `io.github.kuro1999.pointgomoku.core.board`; 50 test invocations passed on 2026-12-16. See [Board model](docs/uml/board-model.md) for the actual API and invariants. Implemented types:
 
-- `Position`: immutable value object (Java record) with row and column, zero-based; board-specific bounds checked by `Board`.
+- `Position`: immutable value object (Java record) with `int row` and `int col`, zero-based; board-specific bounds checked by `Board`.
 - `Stone`: enum with `EMPTY`, `BLACK`, `WHITE` (pragmatic cell-state representation; placement of `EMPTY` forbidden).
 - `Board`: positive size, private `Stone[][]`, initialized empty, checks bounds and occupancy, prevents overwrites and does not expose mutable internal arrays.
 
-Later design `GameConfig`, auction inputs/results, player budgets, outcome and game state only before their implementation. Classic and Custom use a shared engine. Keep configuration immutable for a match. Avoid putting rule calculations in UI controllers. A finite state machine is a likely fit for game phase transitions, not a mandate to use the State pattern or a framework.
+Next, design position-selection validation separately from `Board` after verifying relevant Classic rules. Design `GameConfig`, auction inputs/results, player budgets, outcome and game state only before their implementation. Classic and Custom use a shared engine. Keep configuration immutable for a match. Avoid putting rule calculations in UI controllers. A finite state machine is a likely fit for game phase transitions, not a mandate to use the State pattern or a framework.
 
 ## Commands and private information
 
