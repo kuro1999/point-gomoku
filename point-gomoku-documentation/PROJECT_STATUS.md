@@ -1,48 +1,73 @@
 # Project status and handoff
 
-Last recorded evidence: 2026-12-15. Current milestone: **v0.1.0-SNAPSHOT — Core Engine**.
+Last recorded evidence: 2026-12-16, 01:06:44 +01:00. Current milestone: **v0.1.0-SNAPSHOT — Core Engine**.
 
 ## Verified state
 
 - Windows 11, PowerShell 5.1, IntelliJ IDEA; Java runtime and compiler Eclipse Temurin 25.0.1 LTS. `JAVA_HOME` points to `C:\Program Files\Eclipse Adoptium\jdk-25.0.1.8-hotspot`.
 - Repository root: `point-gomoku/` (local path is machine-specific). GitHub username: `kuro1999`.
-- Parent POM `io.github.kuro1999:point-gomoku:0.1.0-SNAPSHOT`, packaging `pom`; `game-core` child module, packaging `jar`. Other modules are not created yet in the last observed state.
-- Maven Wrapper 3.9.11, compiler plugin 3.14.1, Surefire 3.5.4; configured JUnit Jupiter version 5.14.4 in the proposed parent POM. Verify actual POM if it changes.
-- `.\mvnw.cmd clean verify` reported `BUILD SUCCESS` for parent and core, total 2.374 s. Build logged `No tests to run`; no engine or real tests implemented at that point. Guice `sun.misc.Unsafe` deprecation warning was non-blocking.
-- Git branch `main`; first commit `ab705e3` — `chore: initialize Maven multi-module project`. Initial commit includes `.idea` files despite the ignore rule and wrapper script without executable index bit.
+- Parent POM `io.github.kuro1999:point-gomoku:0.1.0-SNAPSHOT`, packaging `pom`; `game-core` child module, packaging `jar`. Other modules have not been observed.
+- Maven Wrapper 3.9.11, compiler plugin 3.14.1, Surefire 3.5.4; JUnit Jupiter 5.14.4 configured during setup. Actual POM changes since setup have not been inspected.
+- First confirmed Git commit: `ab705e3` — `chore: initialize Maven multi-module project` on `main`. The developer reports having inserted the planning documentation. Later commit hashes, active branch, remote and merge status have not been supplied.
 
-## To verify before continuing
+## Completed feature — Board Model
 
-The developer acknowledged the instructions for repository cleanup and GitHub publishing; actual command output was not supplied. Do not assume the second commit or push succeeded. Check:
+Implementation and code review completed; local build and tests verified by the developer's Maven output. Integration into `main` remains to be verified.
 
-```powershell
-git status --short --branch
-git log -3 --oneline
-git remote -v
-git ls-files .idea
-git ls-files --stage mvnw
-```
+All production types are in `io.github.kuro1999.pointgomoku.core.board`:
 
-Expected conventions: `.idea/` and `target/` ignored, no tracked `.idea` files, `.gitattributes` for LF/CRLF, `mvnw` index mode `100755`, wrapper files tracked, optional origin `https://github.com/kuro1999/point-gomoku.git`. If cleanup is still pending, follow the previously agreed steps (remove IDE files from index only, normalize line endings, set wrapper executable bit, commit). Do not re-add an existing remote or rewrite history unnecessarily. The user may prefer to keep the repository private until ready.
+| File | Implemented behavior |
+| --- | --- |
+| `Position.java` | Immutable record with `int row` and `int col`; value equality; zero-based coordinates, no board-dependent validation |
+| `Stone.java` | Public enum `EMPTY`, `WHITE`, `BLACK` |
+| `Board.java` | Fixed positive size, private square matrix initialized to `EMPTY`, coordinate checks, reading, empty-cell query, validated placement with no overwrite |
+| `PositionTest.java` | Five checks of coordinate storage and value semantics |
+| `BoardTest.java` | 45 test invocations covering dimensions, initialization, boundaries, nulls, reads, emptiness and placement |
 
-## Immediate next action
+See [docs/uml/board-model.md](docs/uml/board-model.md) for the implemented API, exception contract and invariants. `Board` does not enforce Classic-specific selection, auctions, turns or win rules.
 
-1. Copy the project documentation into the existing repository root, review it and commit it (`docs: record project plan and development workflow`).
-2. Finish/verify Git conventions and GitHub remote if not already done. Do not block core coding on remote hosting if unnecessary.
-3. Create `feature/board-model` from an appropriate clean `main` (or use it if already created).
-4. Begin the first coding slice in `game-core`: `Position`, `Stone`, `Board`. Read [docs/uml/board-model.md](docs/uml/board-model.md). Agree only the minimal API and one first failing test. The developer writes most implementation; guide step by step.
-5. Run the first real JUnit test with Maven, then expand the board behavior and edge cases. Verify original game rules before implementing rule-dependent features, not before generic board work.
+## Last verified build
+
+Command (repository root, Windows): `.\mvnw.cmd clean verify`.
+
+| Suite | Tests | Failures | Errors | Skipped |
+| --- | ---: | ---: | ---: | ---: |
+| BoardTest | 45 | 0 | 0 | 0 |
+| PositionTest | 5 | 0 | 0 | 0 |
+| Total | 50 | 0 | 0 | 0 |
+
+- Reactor: parent and `game-core` SUCCESS; overall `BUILD SUCCESS` (2.446 s).
+- Compiled three production sources and two test sources with Java release 25.
+- Produced `game-core/target/game-core-0.1.0-SNAPSHOT.jar`.
+- Existing Guice `sun.misc.Unsafe` deprecation warning remains non-blocking; no missing-test-resources fix is needed.
+- Evidence: developer-supplied source snippets and terminal log, not an independent run by the assistant. No measured coverage percentage is available.
+
+## Learning progress
+
+The developer has practiced records/value equality, enums, encapsulation, fixed versus mutable state, guard clauses and early return, unchecked exceptions, DRY and command-query separation. JUnit practice includes `@Test`, expected/actual assertions, Arrange-Act-Assert, `assertThrows` with lambdas, `@ValueSource`, `@CsvSource`, `@EnumSource`, boundary analysis and Red-Green-Refactor. A hardcoded board size and an unconditional throw after mutation were identified and corrected. Continue with larger, manageable TDD slices and hints before full domain implementations; no need to repeat these introductory exercises.
+
+## Immediate next action — close Board Model
+
+1. Verify actual active branch, clean/staged state, and remote using `git status --short --branch`, `git log -3 --oneline` and `git remote -v`. Intended feature branch: `feature/board-model`; actual branch is not confirmed.
+2. Copy the updated documentation into the existing repository. Review the diff, stage only intended files, and commit the tested board feature and documentation (e.g. `feat(core): add board model` and `docs: update board model milestone`, or a single coherent feature commit).
+3. If a remote is configured, push the feature branch and open a PR into `main`; merge only after review and successful verification. Otherwise complete a local merge after verification. Record the actual commit/merge evidence here; do not assume completion.
+4. Check any remaining setup conventions as needed (`git ls-files .idea`, `git ls-files --stage mvnw`): `.idea/` and `target/` ignored, no tracked `.idea` files, `.gitattributes` for LF/CRLF, `mvnw` index mode `100755`, wrapper files tracked. Remote setup, cleanup and GitHub Actions are not confirmed.
+
+## Next feature — Position Selection
+
+After closing Board Model, use a small feature branch (suggested: `feature/position-selection`). Read [GAME_RULES.md](GAME_RULES.md), particularly the selection rules and unresolved questions, before locking Classic behavior. The intended scope is selection validation: required count, no duplicates, in-bounds and empty cells, straight alignment, consecutive positions, horizontal/vertical/diagonal directions, including boundaries. Confirm the original selection rules (including whether all directions are permitted and any ordering constraints) before writing rule-dependent tests. Keep selection validation separate from `Board` and do not implement bidding yet. Agree on the minimal API with the developer; let them write the logic and tests with guidance.
 
 ## Open decisions
 
-- Verify authentic Classic rules and all open questions in [GAME_RULES.md](GAME_RULES.md).
-- Board API, exception semantics and package layout details beyond the agreed base.
+- Verify authentic Classic rules and open questions in [GAME_RULES.md](GAME_RULES.md); board implementation does not authenticate the original rules.
+- Selection API, error reporting and exact rule semantics; remaining core domain design.
 - Custom numeric limits, automatic timeout fallback and public reveal timing.
 - Exact JavaFX version and GUI implementation (v0.2), license before public distribution, future networking stack (v2.0).
+- Repository cleanup, current branch/commit, GitHub push, merge and CI status remain unverified.
 
 ## Handoff update template
 
-Replace or extend this section after each meaningful milestone. Keep the current state concise and evidence-based.
+Replace or extend the current-state sections after each meaningful milestone. Keep the current state concise and evidence-based.
 
 ```text
 Date:
