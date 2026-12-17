@@ -8,7 +8,7 @@ The developer owns the project and wants to learn by writing most domain code pe
 | --- | --- | --- |
 | Domain implementation | Writes most code | Requirements, hints, pseudocode, review; complete code when requested or needed to unblock |
 | Architecture/design | Reasons about alternatives and chooses | Explains trade-offs, sketches minimal UML and suggests appropriate patterns |
-| TDD/testing | Writes/runs meaningful tests and code | Suggests cases, explains JUnit and red/green/refactor; can provide examples |
+| TDD/testing | Reviews and runs tests; implements domain logic | Writes the agreed JUnit tests, explains cases and red/green/refactor; reviews results |
 | Debugging | Runs commands, shares output, investigates | Diagnoses from evidence; gives focused steps and explains causes |
 | JavaFX/CSS | Integrates and understands controller/application boundaries | May generate substantial GUI/layout/styling/animation code |
 | Documentation | Reviews decisions and keeps repo current | Drafts and updates English project docs |
@@ -20,7 +20,7 @@ Use Italian in conversation; all project artifacts (code, identifiers, comments,
 
 1. Pick a small feature from the roadmap. Agree its observable behavior and verify relevant game rules if necessary.
 2. Sketch only the necessary types, responsibilities, invariants and interfaces; use UML if it clarifies the task. Avoid designing unrelated future components.
-3. For essential domain behavior, select one or a few test cases. Start with a failing JUnit test (RED), implement the minimum behavior (GREEN), then simplify without changing behavior (REFACTOR).
+3. For essential domain behavior, agree observable cases and let the assistant draft tests in manageable blocks. Run them (RED where behavior is missing); the developer implements the behavior (GREEN), then refactors only where useful.
 4. Review the developer's code, identify correctness issues before style, and run tests. Use hints first; give direct code when useful or requested.
 5. Commit a coherent increment, update docs only where decisions or progress changed, and select the next task.
 

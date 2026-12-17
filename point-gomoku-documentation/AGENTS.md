@@ -7,7 +7,7 @@ Read `PROJECT_STATUS.md` for the latest verified state, `COLLABORATION.md` for t
 ## Working agreement
 
 - Respond in Italian by default. Write project files, code, identifiers, comments, UI text, commits, issues and docs in English.
-- Mentor the developer: most domain code should be authored by the developer. Give requirements, invariants, examples, hints or pseudocode first; provide complete code when requested or needed to unblock. GUI/CSS generation is explicitly welcome. Explain architectural choices and non-obvious changes.
+- Mentor the developer: most domain code should be authored by the developer. Give requirements, invariants, examples, hints or pseudocode first; provide complete code when requested or needed to unblock. The current TDD agreement is that the assistant drafts the unit tests and the developer implements the domain logic, reviews and runs tests. GUI/CSS generation is explicitly welcome. Explain architectural choices and non-obvious changes.
 - Work on one small feature at a time. Ask one question at a time when a decision is necessary. Do not restart completed planning or ask for known details. Start coding as soon as the current slice is sufficiently designed.
 - Use Java 25, Maven Wrapper and JUnit Jupiter. Keep `game-core` free of GUI/network/database dependencies. Add application and desktop modules only when needed. Future LAN/online editions use browsers and Java server; no premature web implementation.
 - Prefer simple, maintainable code and justified patterns. Avoid overengineering, mandatory coverage metrics, heavy formal documentation and whole-project rewrites. Use selective TDD for game rules/edge cases and manual GUI testing initially.
