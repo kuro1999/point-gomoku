@@ -37,7 +37,7 @@ From the root on Windows:
 .\mvnw.cmd clean verify
 ```
 
-Do not commit a failing build to `main`. Feature work can contain intermediate changes locally; prefer coherent commits and verify before merge. GitHub Actions for builds/tests is planned, not configured in the last verified state.
+Do not commit a failing build to `main`. Feature work can contain intermediate changes locally; prefer coherent commits and verify before merge. GitHub Actions is configured in `.github/workflows/ci.yml` and runs the Maven Wrapper build and tests on Ubuntu with Java 25 for pushes to main and PRs targeting main. Check the CI result and Maven test summary before merging; required branch protection is not yet confirmed. A transient download failure can be retried before changing the workflow; diagnose persistent failures from logs.
 
 ## Git workflow
 

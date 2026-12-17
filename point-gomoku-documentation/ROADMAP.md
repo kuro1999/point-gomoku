@@ -30,9 +30,10 @@ Deploy the web/server edition for play across the internet. Design secure transp
 | Done | JUnit/Surefire and Maven Wrapper configuration | Wrapper runs; 50 JUnit test invocations passed in `clean verify` on 2026-12-16 |
 | Done | Initial Git commit | `ab705e3` on `main` |
 | Verify | Repository cleanup and conventions | `.idea` no longer tracked, `.gitattributes` added, `mvnw` executable in index, clean working tree |
-| Verify | GitHub remote / push | Remote configured and main pushed if user completed steps |
-| Verified locally | Board Model (`Position`, `Stone`, `Board`) | Implementation and review complete; 50 tests passed; feature commit/merge still to be confirmed |
-| Next | Close Board Model feature | Update docs, verify Git state, commit and merge after verification |
+| Done | GitHub remote / push | `main` synchronized with `origin/main` at `da26022` |
+| Done | Board Model (`Position`, `Stone`, `Board`) | PR #1 merged; 50 tests passed on main |
+| Done | Continuous Integration | PR #2 merged; Ubuntu workflow succeeded on retry; post-merge run still to be checked |
+| Next | Close CI milestone | Verify main workflow and update documentation; optional branch cleanup |
 | Pending | Classic rule verification | Source log and decisions for unresolved rules, before affected tests |
 | Next feature | Position selection | Verify applicable Classic rules; validate count, uniqueness, bounds, emptiness, alignment and consecutivity |
 | Pending | Auction system | Bids, ties and placement resolution |
