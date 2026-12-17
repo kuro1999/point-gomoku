@@ -38,21 +38,23 @@ point-gomoku/
     src/test/java/io/github/kuro1999/pointgomoku/core/
   game-application/               # create when needed
   game-desktop/                   # create when needed
-  docs/adr/
-  docs/uml/
-  README.md
-  REQUIREMENTS.md
-  GAME_RULES.md
-  ARCHITECTURE.md
-  ROADMAP.md
-  COLLABORATION.md
-  PROJECT_STATUS.md
-  AGENTS.md
+  .github/workflows/ci.yml
+  point-gomoku-documentation/
+    docs/adr/
+    docs/uml/
+    README.md
+    REQUIREMENTS.md
+    GAME_RULES.md
+    ARCHITECTURE.md
+    ROADMAP.md
+    COLLABORATION.md
+    PROJECT_STATUS.md
+    AGENTS.md
 ```
 
 Root coordinates `io.github.kuro1999:point-gomoku:0.1.0-SNAPSHOT`, packaging `pom`; child `game-core` inherits group/version and compiler configuration, packaging `jar`. Java package base `io.github.kuro1999.pointgomoku`. Subpackage names may evolve. The root must not contain application source code. Maven `dependencyManagement` controls versions/scopes but does not add dependencies automatically; `pluginManagement` centralizes plugin configuration.
 
-## Domain design — implemented first slice
+## Domain design — implemented slices
 
 The board model is implemented in `io.github.kuro1999.pointgomoku.core.board`; 50 test invocations passed on 2026-12-16. See [Board model](docs/uml/board-model.md) for the actual API and invariants. Implemented types:
 
@@ -60,7 +62,9 @@ The board model is implemented in `io.github.kuro1999.pointgomoku.core.board`; 5
 - `Stone`: enum with `EMPTY`, `BLACK`, `WHITE` (pragmatic cell-state representation; placement of `EMPTY` forbidden).
 - `Board`: positive size, private `Stone[][]`, initialized empty, checks bounds and occupancy, prevents overwrites and does not expose mutable internal arrays.
 
-Next, design position-selection validation separately from `Board` after verifying relevant Classic rules. Design `GameConfig`, auction inputs/results, player budgets, outcome and game state only before their implementation. Classic and Custom use a shared engine. Keep configuration immutable for a match. Avoid putting rule calculations in UI controllers. A finite state machine is a likely fit for game phase transitions, not a mandate to use the State pattern or a framework.
+Position selection is implemented separately in `io.github.kuro1999.pointgomoku.core.selection` (code commit `35cea69`, integration pending). `SelectionValidator` accepts a positive required count and validates a `List<Position>` against `Board`, returning a `SelectionResult` enum with deterministic error precedence. It does not mutate the inputs, select positions for a player, or orchestrate rounds. The geometric rules permit horizontal, vertical and both 45-degree diagonal lines with no gaps, independent of input order. The count is configurable, not hardcoded to three. See [selection model](docs/uml/selection-model.md) for the actual API and invariants. The full local suite passed 92 tests on 2026-12-17. These project rules still require source-based Classic fidelity checks where unresolved.
+
+Next, verify auction rules and design auction inputs/results. Design `GameConfig`, player budgets, outcome and game state only before their implementation. Classic and Custom use a shared engine. Keep configuration immutable for a match. Avoid putting rule calculations in UI controllers. A finite state machine is a likely fit for game phase transitions, not a mandate to use the State pattern or a framework.
 
 ## Commands and private information
 

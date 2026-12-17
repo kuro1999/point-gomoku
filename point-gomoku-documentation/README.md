@@ -4,7 +4,7 @@ An independent, fan-made, two-player strategy board game inspired by Point Gomok
 
 ## Project status
 
-**In development — v0.1.0-SNAPSHOT (Core Engine).** The generic Board Model (`Position`, `Stone`, `Board`) is implemented and locally verified: 50 JUnit test invocations passed on 2026-12-16. Board Model is merged in PR #1. Continuous Integration is configured and merged in PR #2; the PR workflow succeeded on Ubuntu after a retry. The remaining gameplay engine and UI are not implemented yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the latest handoff.
+**In development — v0.1.0-SNAPSHOT (Core Engine).** The generic Board Model (`Position`, `Stone`, `Board`) is implemented and locally verified: 50 JUnit test invocations passed on 2026-12-16. Board Model is merged in PR #1. Continuous Integration is configured and merged in PR #2; the PR workflow succeeded on Ubuntu after a retry. Position Selection is implemented in commit `35cea69` on `feature/position-selection`; all 92 local test invocations passed on 2026-12-17. Integration through a pull request and CI is pending. The auction system, remaining gameplay engine and UI are not implemented yet. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the latest handoff.
 
 ## Vision
 

@@ -27,16 +27,16 @@ Deploy the web/server edition for play across the internet. Design secure transp
 | --- | --- | --- |
 | Done | Java/IntelliJ environment | JDK 25 runtime and compiler recognized |
 | Done | Maven parent + core module | Parent and child POMs resolve and build |
-| Done | JUnit/Surefire and Maven Wrapper configuration | Wrapper runs; 50 JUnit test invocations passed in `clean verify` on 2026-12-16 |
+| Done | JUnit/Surefire and Maven Wrapper configuration | Wrapper runs; 92 JUnit test invocations passed in `clean verify` on 2026-12-17 |
 | Done | Initial Git commit | `ab705e3` on `main` |
 | Verify | Repository cleanup and conventions | `.idea` no longer tracked, `.gitattributes` added, `mvnw` executable in index, clean working tree |
-| Done | GitHub remote / push | `main` synchronized with `origin/main` at `da26022` |
+| Done | GitHub remote / push | `main` synchronized with `origin/main` at `ad25f39` |
 | Done | Board Model (`Position`, `Stone`, `Board`) | PR #1 merged; 50 tests passed on main |
 | Done | Continuous Integration | PR #2 merged; Ubuntu workflow succeeded on retry; post-merge run still to be checked |
-| Next | Close CI milestone | Verify main workflow and update documentation; optional branch cleanup |
-| Pending | Classic rule verification | Source log and decisions for unresolved rules, before affected tests |
-| Next feature | Position selection | Verify applicable Classic rules; validate count, uniqueness, bounds, emptiness, alignment and consecutivity |
-| Pending | Auction system | Bids, ties and placement resolution |
+| Verify | CI follow-up | Verify main workflow; optional branch cleanup |
+| Ongoing | Classic rule verification | Source log and decisions for unresolved rules, before affected tests; project selection contract implemented |
+| Implemented; integration pending | Position selection | Commit `35cea69`; 42 selection tests and 92 total passed locally; docs, PR, CI and merge pending |
+| Next feature | Auction system | Verify applicable original rules; bids, ties and placement resolution |
 | Pending | Point management | Budget validation, spending, regeneration and rounding |
 | Pending | Win detection | Maximal runs, directions, simultaneous outcomes |
 | Pending | Game state machine | Round transitions, terminal states, no-legal-move behavior |
